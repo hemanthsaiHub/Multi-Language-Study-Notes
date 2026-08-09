@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #4B5566 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #4B5566;
+  border-radius: 4px;
+}
+
+::selection {
+  background: #E8A33D;
+  color: #0F1419;
+}
+
+:focus-visible {
+  outline: 2px solid #5EC8D8;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.prose-note :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  color: #F0B75C;
+}
+.prose-note p,
+.prose-note li {
+  font-family: var(--font-body);
+  line-height: 1.7;
+  color: #DDE2EA;
+}
+.prose-note code {
+  font-family: var(--font-mono);
+  background: #171D26;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.85em;
+  color: #7ED4E0;
+}
+.prose-note pre {
+  background: #0F1419;
+  border: 1px solid #232B36;
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-x: auto;
+}
+.prose-note pre code {
+  background: none;
+  padding: 0;
+}
+.prose-note a {
+  color: #5EC8D8;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose-note blockquote {
+  border-left: 3px solid #E8A33D;
+  padding-left: 1rem;
+  color: #8B93A3;
+  font-style: italic;
+}

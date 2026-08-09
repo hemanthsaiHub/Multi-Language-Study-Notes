@@ -1,0 +1,64 @@
+// Prisma schema for AI Study Notes
+// Local dev uses SQLite (see .env). For production on Vercel, point
+// DATABASE_URL at a hosted Postgres instance (e.g. Neon, Supabase) and
+// change provider to "postgresql" below.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Folder {
+  id        String   @id @default(cuid())
+  name      String
+  color     String   @default("#E8A33D")
+  createdAt DateTime @default(now())
+  notes     Note[]
+}
+
+model Note {
+  id         String      @id @default(cuid())
+  title      String
+  content    String // markdown source
+  summary    String? // AI-generated summary, cached
+  folderId   String?
+  folder     Folder?     @relation(fields: [folderId], references: [id], onDelete: SetNull)
+  tags       NoteTag[]
+  flashcards Flashcard[]
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+}
+
+model Tag {
+  id    String    @id @default(cuid())
+  name  String    @unique
+  notes NoteTag[]
+}
+
+model NoteTag {
+  noteId String
+  tagId  String
+  note   Note   @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  tag    Tag    @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([noteId, tagId])
+}
+
+// Spaced-repetition flashcards (SM-2 algorithm fields)
+model Flashcard {
+  id            String   @id @default(cuid())
+  noteId        String
+  note          Note     @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  front         String
+  back          String
+  easeFactor    Float    @default(2.5)
+  intervalDays  Int      @default(0)
+  repetitions   Int      @default(0)
+  dueDate       DateTime @default(now())
+  lastReviewed  DateTime?
+  createdAt     DateTime @default(now())
+}
